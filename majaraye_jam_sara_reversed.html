@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ماجراجویی جمع با سارا</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
+:root{--pink:#ff8fbd;--purple:#9b7bea;--blue:#77c9f5;--yellow:#ffd86f;--mint:#8fe0c5;--ink:#51436d;--paper:#fffafd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Vazirmatn","Tahoma",sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff1f8,#f2efff 48%,#eaf9ff);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(circle at 15% 25%,#ffb3d2 0 3px,transparent 4px),radial-gradient(circle at 75% 70%,#a78bfa 0 3px,transparent 4px);background-size:95px 95px;z-index:-1}
+.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}.floaties span{position:absolute;color:#a78bfa55;font-size:25px;animation:drift 18s linear infinite}.floaties span:nth-child(2n){color:#ff8fbd55;animation-duration:24s}.floaties span:nth-child(3n){color:#65bfe855;animation-duration:20s}@keyframes drift{0%{transform:translateY(110vh) rotate(0)}100%{transform:translateY(-15vh) rotate(300deg)}}
+#app{max-width:1180px;margin:auto;padding:14px 18px 54px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{font-weight:900;font-size:clamp(20px,3vw,30px);color:#805bc5;text-shadow:1px 2px white}
+.pill{background:#ffffffc9;border:2px solid #fff;border-radius:20px;padding:8px 14px;box-shadow:0 5px 16px #8f72b522;font-weight:800}
+.screen{background:#ffffffd9;border:3px solid white;border-radius:28px;box-shadow:0 14px 38px #8065b51c;padding:clamp(14px,3vw,28px);min-height:570px;position:relative;overflow:hidden}
+.hidden{display:none!important}
+.start{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:72vh}
+.start h1{font-size:clamp(28px,5vw,48px);color:#a65da7;margin:5px 0 12px}
+.start p{font-size:20px;margin:0 0 20px}
+.girls{display:flex;gap:26px;align-items:end;justify-content:center;margin:15px 0 24px}
+.girl{width:135px;height:185px;position:relative;filter:drop-shadow(0 7px 4px #7b5c9b22)}
+.girl .head{position:absolute;top:10px;left:25px;width:86px;height:90px;background:#f7c99f;border-radius:45% 45% 48% 48%;border:3px solid #815d74;z-index:2}
+.girl .hood{position:absolute;top:0;left:16px;width:104px;height:120px;background:#7657a8;border-radius:48% 48% 38% 38%;z-index:1;border:3px solid #5d4788}
+.girl:nth-child(2) .hood{background:#ec78ad;border-color:#c95891}
+.girl .body{position:absolute;bottom:0;left:19px;width:98px;height:87px;background:#7cc8ef;border:3px solid #5c9fca;border-radius:28px 28px 10px 10px}
+.girl:nth-child(2) .body{background:#f4a6c8;border-color:#d97da9}
+.face{position:absolute;top:46px;left:0;width:100%;font-size:24px;z-index:3;letter-spacing:7px}.face:after{content:"⌣";position:absolute;top:23px;left:35px;font-size:28px;letter-spacing:0;color:#9d496d}
+.girl .bow{position:absolute;top:7px;left:6px;z-index:4;font-size:25px}
+.btn{border:0;border-radius:17px;padding:12px 19px;font:800 16px inherit;font-family:inherit;cursor:pointer;color:#58446f;background:#f4eaff;box-shadow:0 4px 0 #d9c8f3;transition:.18s;user-select:none}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.02)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d9c8f3}
+.primary{background:linear-gradient(135deg,#ff9ec8,#c5a5ff);color:white;box-shadow:0 5px 0 #b77cbe;font-size:20px;padding:14px 42px}
+.blue{background:#dff4ff;box-shadow:0 4px 0 #b4e1f7}.mint{background:#ddf8ee;box-shadow:0 4px 0 #b5e7d4}.yellow{background:#fff4c9;box-shadow:0 4px 0 #f2df9e}.pink{background:#ffe0ef;box-shadow:0 4px 0 #f2bdd5}.danger{background:#ffe5e5;box-shadow:0 4px 0 #efc3c3}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.toolbar .spacer{flex:1}
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.stage-title{font-size:clamp(22px,3vw,30px);font-weight:900;color:#805bc5}
+.progress{height:10px;background:#eee7fb;border-radius:99px;overflow:hidden;flex:1;min-width:100px;max-width:260px}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#ff9ec8,#9c8af2);border-radius:99px}
+.stage-picker{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 16px}
+.stage-picker button{width:34px;height:34px;padding:0;border-radius:50%;font-weight:900;font-family:inherit;border:2px solid white;background:#eee8fb;color:#79649b;cursor:pointer}
+.stage-picker button.active{background:#a78bea;color:white;box-shadow:0 0 0 3px #e6dcff}
+.lesson{display:grid;grid-template-columns: minmax(0,1fr) 260px;gap:18px;align-items:stretch}
+.visual{background:linear-gradient(145deg,#fff8fc,#f4f2ff);border:2px dashed #e6d9f7;border-radius:24px;padding:18px;min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.teacher{font-size:15px;color:#987bb9;margin-bottom:8px;font-weight:700}
+.sara{display:flex;align-items:center;gap:10px;margin-bottom:8px}.sara-avatar{width:90px;height:105px;position:relative}.sara-avatar .hood{position:absolute;inset:0 5px 8px;background:#8b69bb;border-radius:48% 48% 35% 35%;border:3px solid #674c96}.sara-avatar .face{top:29px;left:12px;width:66px;height:55px;background:#f5c69d;border-radius:48%;font-size:20px;letter-spacing:3px;text-align:center;padding-top:7px}.sara-avatar .face:after{top:22px;left:23px;font-size:22px}.sara-avatar .uniform{position:absolute;bottom:0;left:10px;width:70px;height:38px;border-radius:18px 18px 8px 8px;background:#7bc5e8;border:2px solid #5b9fc5}
+.object-area{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:12px;max-width:100%;min-height:135px;padding:8px}
+.candy{font-size:42px;animation:pop .28s ease-out;filter:drop-shadow(0 4px 2px #9874a533)}@keyframes pop{from{transform:scale(.2) rotate(-35deg);opacity:0}to{transform:scale(1);opacity:1}}
+.item{font-size:43px;display:inline-flex;align-items:center;justify-content:center;min-width:45px;min-height:55px;filter:drop-shadow(0 3px 2px #8065b522)}
+.side{display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border:2px solid #f0e8fb;border-radius:20px;padding:14px;text-align:center;box-shadow:0 5px 14px #9274b014}
+.card h3{margin:0 0 8px;color:#8a68bc;font-size:17px}
+.big-count{font-size:34px;font-weight:900;color:#e57eae}
+.action-row{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:8px}
+.tally-box{width:100%;min-height:120px;border:2px dashed #c9b4e9;border-radius:16px;background:#fcfaff;cursor:pointer;padding:9px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;overflow:auto}
+.tally-group{display:flex;gap:3px;align-items:center;min-width:44px;height:42px;position:relative}
+.tally-group svg{width:50px;height:42px;overflow:visible}
+.tally-total{font-weight:900;color:#9b70c3;margin-top:5px}
+.hand-row{display:flex;justify-content:center;gap:clamp(12px,5vw,55px);align-items:center;flex-wrap:wrap;width:100%}
+.hand-wrap{display:flex;flex-direction:column;align-items:center;gap:7px}
+.hand-label{font-weight:900;color:#8969b8}
+.hand{width:180px;height:190px;overflow:visible;filter:drop-shadow(0 7px 5px #6d5b8b25)}
+.finger{cursor:pointer;transform-box:fill-box;transform-origin:bottom center;transition:transform .28s ease,opacity .28s}
+.finger.closed{transform:scaleY(.28) translateY(28px);opacity:.7}
+.palm{fill:#ffd0ad;stroke:#c98c76;stroke-width:3}
+.finger-shape{fill:#ffd0ad;stroke:#c98c76;stroke-width:3}
+.hand-number{font-size:20px;font-weight:900;color:#9a73c4;background:#f1eaff;padding:5px 16px;border-radius:15px}
+.group-area{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;padding:14px}
+.object-group{background:#fff;border:2px solid #f1e6fa;border-radius:18px;padding:12px;min-width:125px;min-height:115px;display:flex;gap:7px;justify-content:center;align-content:center;align-items:center;flex-wrap:wrap}
+.group-caption{width:100%;font-weight:900;color:#9675bc;text-align:center}
+.math-area{margin-top:14px;padding:14px;background:#fff9fd;border:2px solid #f2dff0;border-radius:20px;text-align:center}
+.math-line{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;direction:rtl}
+.reveal-box{min-width:64px;height:58px;border:3px dashed #bda4e2;border-radius:15px;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#8059b5;cursor:pointer}
+.math-symbol{font-size:36px;font-weight:900;color:#e58ab6}
+.answer-box{background:#fff6c9;border-color:#edcf6c;min-width:74px}
+.options{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.option{min-width:60px;background:#e8f7ff;border:2px solid white;border-radius:15px;padding:10px 16px;font:900 23px inherit;font-family:inherit;color:#547a9c;cursor:pointer;box-shadow:0 4px 0 #c5e7f6}
+.option.wrong{background:#ffe5e5;animation:shake .3s}.option.correct{background:#d9f8e9}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.feedback{min-height:36px;text-align:center;font-size:20px;font-weight:900;color:#e078aa;margin-top:8px}
+.stars{position:absolute;inset:0;pointer-events:none;font-size:30px;animation:starfall 1.4s ease-out forwards}@keyframes starfall{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-150px) rotate(160deg)}}
+.footer-credit{position:fixed;bottom:5px;left:12px;z-index:10;background:#ffffffd9;border:1px solid white;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:800;color:#8e70b7;box-shadow:0 3px 12px #8065b51c}
+.note{font-size:13px;color:#9a87ae;line-height:1.8}
+@media(max-width:800px){.lesson{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.screen{min-height:unset}.visual{min-height:300px}.hand{width:145px;height:160px}}
+@media(max-width:500px){#app{padding:9px}.side{grid-template-columns:1fr}.toolbar .btn{font-size:13px;padding:9px 11px}.girl{transform:scale(.85);margin:0 -8px}.hand{width:125px}.math-symbol{font-size:27px}}
+body.clean .toolbar .optional,body.clean .stage-picker{display:none!important}
+</style>
+</head>
+<body>
+<div class="floaties" aria-hidden="true"><span style="left:8%">۱</span><span style="left:22%">۲</span><span style="left:39%">۳</span><span style="left:57%">۴</span><span style="left:73%">۵</span><span style="left:90%">۶</span><span style="left:15%">♡</span><span style="left:83%">✿</span></div>
+<div id="app">
+<header><div class="brand">🌈 ماجراجویی جمع با سارا</div><div class="pill" id="headerStage">آماده‌ای بازی کنیم؟</div></header>
+<section id="startScreen" class="screen start">
+<h1>به نام خداوند دوستی‌ها</h1><p>با سارا یاد می‌گیریم چطور چیزها را به هم اضافه کنیم! ✨</p>
+<div class="girls">
+ <div class="girl"><div class="hood"></div><div class="head"></div><div class="face">• •</div><div class="body"></div><div class="bow">🎀</div></div>
+ <div class="girl"><div class="hood"></div><div class="head"></div><div class="face">• •</div><div class="body"></div><div class="bow">🌸</div></div>
+</div>
+<button class="btn primary" id="startBtn">شروع بازی 🚀</button>
+<div class="note" style="margin-top:18px">۱۴ مرحله‌ی شاد برای یادگیری مفهوم جمع</div>
+</section>
+<section id="gameScreen" class="screen hidden">
+<div class="toolbar" id="toolbar">
+<button class="btn blue optional" id="prevBtn">مرحله قبل ◀</button><button class="btn blue optional" id="nextBtn">مرحله بعد ▶</button>
+<button class="btn mint optional" id="restartStage">شروع مجدد این مرحله ↻</button>
+<button class="btn danger optional" id="restartAll">شروع مجدد بازی</button>
+<button class="btn yellow optional" id="toggleControls">مخفی کردن امکانات</button>
+<button class="btn optional" id="fullscreen">تمام‌صفحه ⛶</button>
+<button class="btn optional" id="soundToggle">🔇 صدا خاموش</button>
+<div class="spacer"></div><span class="pill" id="stageCounter">مرحله ۱ از ۱۴</span>
+</div>
+<div class="stage-picker" id="stagePicker"></div>
+<div class="stage-head"><div class="stage-title" id="stageTitle"></div><div class="progress"><i id="progressBar"></i></div></div>
+<div class="lesson">
+<div class="visual" id="visual"></div>
+<aside class="side">
+<div class="card"><h3>🪄 کادر چوب‌خط</h3><div class="tally-box" id="tallyBox" title="برای افزودن چوب‌خط کلیک کن"></div><div class="tally-total" id="tallyTotal">تعداد: ۰</div><div class="action-row"><button class="btn pink" id="tallyUndo">حذف آخرین</button><button class="btn danger" id="tallyClear">پاک کردن</button></div><div class="note">برای افزودن هر خط، روی کادر کلیک کن.</div></div>
+<div class="card" id="objectControls"><h3 id="objectTitle">🍫 اضافه کردن</h3><div class="action-row"><button class="btn primary" id="addObject">+ افزودن یکی</button><button class="btn pink" id="removeObject">حذف آخرین</button></div><div class="action-row"><button class="btn danger" id="clearObjects">پاک کردن همه</button></div><div class="big-count" id="objectCount">۰</div></div>
+</aside>
+</div>
+</section>
+</div>
+<div class="footer-credit">🎨طراح: محدثه بهبودی</div>
+<script>
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const stages=[
+ {name:'اضافه کردن شکلات',type:'objects',emoji:'🍫',label:'شکلات'},
+ {name:'اضافه کردن گردو',type:'objects',emoji:'🌰',label:'گردو'},
+ {name:'جمع با انگشتان دست (۳ و ۲)',type:'hands',a:2,b:3},
+ {name:'جمع با انگشتان دست (۴ و ۳)',type:'hands',a:3,b:4},
+ {name:'جمع با انگشتان دست (۵ و ۴)',type:'hands',a:4,b:5},
+ {name:'جمع با قاشق‌ها (۳ و ۳)',type:'items',emoji:'🥄',a:3,b:3},
+ {name:'جمع با چنگال‌ها (۳ و ۴)',type:'items',emoji:'🍴',a:4,b:3},
+ {name:'جمع با چاقوها (۳ و ۵)',type:'items',emoji:'🔪',a:5,b:3},
+ {name:'آشنایی با جمع؛ انگشتان دست',type:'handsMath',a:2,b:3,opts:[4,5,6,7]},
+ {name:'آشنایی با جمع؛ انگشتان دست',type:'handsMath',a:3,b:4,opts:[5,6,7,8]},
+ {name:'آشنایی با جمع؛ انگشتان دست',type:'handsMath',a:4,b:5,opts:[6,7,8,9]},
+ {name:'آشنایی با جمع؛ قاشق‌ها',type:'itemsMath',emoji:'🥄',a:3,b:3,opts:[4,5,6,7]},
+ {name:'آشنایی با جمع؛ چنگال‌ها',type:'itemsMath',emoji:'🍴',a:4,b:3,opts:[5,6,7,8]},
+ {name:'آشنایی با جمع؛ چاقوها',type:'itemsMath',emoji:'🔪',a:5,b:3,opts:[6,7,8,9]}
+];
+let index=0, sound=false, clean=false;
+const data=stages.map(s=>({tally:0,objects:0,fingers:[Array(5).fill(false),Array(5).fill(false)],revealed:[false,false],answer:null,feedback:'',attempt:null}));
+function initDefaults(i){let s=stages[i],d=data[i];if(s.type==='hands'||s.type==='handsMath'){d.fingers=[Array.from({length:5},(_,k)=>k<s.a),Array.from({length:5},(_,k)=>k<s.b)]}}
+function setInitial(){data.forEach((d,i)=>initDefaults(i))}
+setInitial();
+const $=id=>document.getElementById(id);
+$('startBtn').onclick=()=>{$('startScreen').classList.add('hidden');$('gameScreen').classList.remove('hidden');render()};
+function stagePicker(){let el=$('stagePicker');el.innerHTML='';stages.forEach((s,i)=>{let b=document.createElement('button');b.textContent=fa(i+1);b.title=s.name;b.className=i===index?'active':'';b.onclick=()=>{index=i;render()};el.append(b)})}
+function tallySvg(n){let groups=Math.ceil(n/5),out='';for(let g=0;g<groups;g++){let count=Math.min(5,n-g*5),lines='';for(let j=0;j<Math.min(4,count);j++){let x=7+j*8;lines+=`<line x1="${x}" y1="34" x2="${x+7}" y2="5" stroke="#7555a8" stroke-width="3.5" stroke-linecap="round"/>`}if(count===5)lines+='<line x1="4" y1="19" x2="42" y2="19" stroke="#e37eaa" stroke-width="4" stroke-linecap="round"/>';out+=`<span class="tally-group"><svg viewBox="0 0 46 40">${lines}</svg></span>`}return out}
+function updateTally(){let n=data[index].tally;$('tallyBox').innerHTML=tallySvg(n)||'<span class="note">اینجا کلیک کن تا چوب‌خط اضافه شود</span>';$('tallyTotal').textContent='تعداد: '+fa(n)}
+$('tallyBox').onclick=()=>{data[index].tally++;updateTally()};$('tallyUndo').onclick=()=>{data[index].tally=Math.max(0,data[index].tally-1);updateTally()};$('tallyClear').onclick=()=>{data[index].tally=0;updateTally()};
+function handSVG(side,opened,i){let fingers='';let xs=[18,46,74,102,130],heights=[65,94,105,92,68];xs.forEach((x,k)=>{let y=116-heights[k];fingers+=`<g class="finger ${opened[k]?'':'closed'}" data-hand="${side}" data-finger="${k}"><rect class="finger-shape" x="${x}" y="${y}" width="22" height="${heights[k]}" rx="11"/><ellipse cx="${x+11}" cy="${y+4}" rx="8" ry="5" fill="#ffe1c9"/></g>`});return `<svg class="hand" viewBox="0 0 170 190" role="img" aria-label="دست ${side===0?'چپ':'راست'}"><path class="palm" d="M25 111 Q20 91 37 88 L38 120 Q42 133 50 126 L50 105 Q52 91 65 93 L66 123 Q72 135 78 124 L78 101 Q82 89 94 94 L94 124 Q101 135 107 123 L107 104 Q112 95 124 102 L124 126 Q138 123 143 135 Q151 158 130 175 Q105 190 58 176 Q27 165 25 139Z"/>${fingers}</svg>`}
+function renderHands(s,d,math){return `<div class="teacher">سارا می‌گوید: انگشت‌ها را باز و بسته کن!</div><div class="hand-row">${[1,0].map(h=>`<div class="hand-wrap"><div class="hand-label">دست ${h===0?'چپ':'راست'}</div>${handSVG(h,d.fingers[h])}<div class="hand-number">${fa(d.fingers[h].filter(Boolean).length)} انگشت باز</div></div>`).join('')}</div>${math?mathMarkup(s,d):'<div class="note">برای باز یا بسته کردن هر انگشت، روی همان انگشت کلیک کن.</div>'}`}
+function itemGroup(emoji,count){return `<div class="object-group"><div class="group-caption">دسته‌ی ${fa(count)} تایی</div>${Array.from({length:count},()=>`<span class="item">${emoji}</span>`).join('')}</div>`}
+function mathMarkup(s,d){return `<div class="math-area"><div class="math-line"><button class="reveal-box" data-reveal="1">${d.revealed[1]?fa(s.b):'؟'}</button><span class="math-symbol">+</span><button class="reveal-box" data-reveal="0">${d.revealed[0]?fa(s.a):'؟'}</button><span class="math-symbol">=</span><span class="reveal-box answer-box">${d.answer===null?'؟':fa(d.answer)}</span></div><div class="note">روی کادرهای دو دسته بزن تا تعدادشان آشکار شود؛ سپس پاسخ را انتخاب کن.</div><div class="options">${s.opts.map(v=>`<button class="option ${d.attempt===v?(v===s.a+s.b?'correct':'wrong'):''}" data-answer="${v}">${fa(v)}</button>`).join('')}</div><div class="feedback">${d.feedback}</div></div>`}
+function render(){let s=stages[index],d=data[index],math=s.type.endsWith('Math');$('headerStage').textContent='🌟 '+s.name;$('stageTitle').textContent=s.name;$('stageCounter').textContent=`مرحله ${fa(index+1)} از ${fa(14)}`;$('progressBar').style.width=((index+1)/14*100)+'%';stagePicker();$('prevBtn').disabled=index===0;$('nextBtn').disabled=index===13;
+$('objectControls').classList.toggle('hidden',s.type!=='objects');$('objectTitle').textContent=s.type==='objects'?'🍬 اضافه کردن '+s.label:'';
+let visual='';
+if(s.type==='objects'){visual=`<div class="sara"><div class="sara-avatar"><div class="hood"></div><div class="face">• •</div><div class="uniform"></div></div><div><b>سلام! من سارا هستم 🌸</b><div class="note">بیا ${s.label}‌ها را یکی‌یکی اضافه کنیم.</div></div></div><div class="object-area">${Array.from({length:d.objects},()=>`<span class="candy">${s.emoji}</span>`).join('')}</div><div class="note">با هر بار کلیک روی دکمه، یک ${s.label} به کنار سارا اضافه می‌شود.</div>`;$('objectCount').textContent=fa(d.objects)}
+else if(s.type==='hands'||s.type==='handsMath')visual=renderHands(s,d,math);
+else{visual=`<div class="teacher">دو دسته را با دقت نگاه کن و بشمار 🌷</div><div class="group-area">${itemGroup(s.emoji,s.b)}<div style="font-size:30px;color:#d98bb8">🌈</div>${itemGroup(s.emoji,s.a)}</div>${math?mathMarkup(s,d):'<div class="note">هر وسیله را جداگانه بشمار. چوب‌خط را هم می‌توانی ثبت کنی.</div>'}`}
+$('visual').innerHTML=visual;updateTally();
+$('addObject').onclick=()=>{d.objects++;render()};$('removeObject').onclick=()=>{d.objects=Math.max(0,d.objects-1);render()};$('clearObjects').onclick=()=>{d.objects=0;render()};
+$('visual').querySelectorAll('.finger').forEach(el=>el.onclick=()=>{let h=+el.dataset.hand,k=+el.dataset.finger;d.fingers[h][k]=!d.fingers[h][k];render()});
+$('visual').querySelectorAll('[data-reveal]').forEach(el=>el.onclick=()=>{d.revealed[+el.dataset.reveal]=true;render()});
+$('visual').querySelectorAll('[data-answer]').forEach(el=>el.onclick=()=>{let v=+el.dataset.answer;d.attempt=v;if(v===s.a+s.b){d.answer=v;d.feedback='صد آفرین! عالی بود! 🌟';celebrate()}else{d.feedback='دوباره تلاش کن عزیزم 💗'}render()});
+}
+function celebrate(){let st=document.createElement('div');st.className='stars';st.textContent='✨ ⭐ 🌟 💖 ⭐ ✨';$('visual').append(st);if(sound)beep(true)}
+$('prevBtn').onclick=()=>{index=Math.max(0,index-1);render()};$('nextBtn').onclick=()=>{index=Math.min(13,index+1);render()};
+$('restartStage').onclick=()=>{if(!confirm('فقط اطلاعات همین مرحله به حالت اول برگردد؟'))return;let s=stages[index];data[index]={tally:0,objects:0,fingers:[Array(5).fill(false),Array(5).fill(false)],revealed:[false,false],answer:null,feedback:'',attempt:null};initDefaults(index);render()};
+$('restartAll').onclick=()=>{if(!confirm('همه‌ی اطلاعات تمام مراحل پاک شود و بازی از ابتدا شروع شود؟'))return;data.forEach((d,i)=>{data[i]={tally:0,objects:0,fingers:[Array(5).fill(false),Array(5).fill(false)],revealed:[false,false],answer:null,feedback:'',attempt:null};initDefaults(i)});index=0;$('gameScreen').classList.add('hidden');$('startScreen').classList.remove('hidden')};
+$('toggleControls').onclick=()=>{clean=!clean;document.body.classList.toggle('clean',clean);$('toggleControls').textContent=clean?'نمایش امکانات':'مخفی کردن امکانات'};
+$('fullscreen').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+function beep(success){try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=success?660:330;g.gain.value=.06;o.start();o.stop(c.currentTime+.18)}catch(e){}}
+$('soundToggle').onclick=()=>{sound=!sound;$('soundToggle').textContent=sound?'🔊 صدا روشن':'🔇 صدا خاموش';if(sound)beep(false)};
+</script>
+</body></html>
