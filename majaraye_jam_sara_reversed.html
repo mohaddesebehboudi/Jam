@@ -80,7 +80,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .feedback{min-height:36px;text-align:center;font-size:20px;font-weight:900;color:#e078aa;margin-top:8px}
 .stars{position:absolute;inset:0;pointer-events:none;font-size:30px;animation:starfall 1.4s ease-out forwards}@keyframes starfall{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-150px) rotate(160deg)}}
-.footer-credit{position:fixed;bottom:5px;left:12px;z-index:10;background:#ffffffd9;border:1px solid white;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:800;color:#8e70b7;box-shadow:0 3px 12px #8065b51c}
+.footer-credit{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:10;background:#ffffffed;border:1px solid white;border-radius:20px;padding:7px 18px;font-size:15px;font-weight:800;color:#8e70b7;box-shadow:0 3px 12px #8065b51c;text-align:center;white-space:nowrap}
 .note{font-size:13px;color:#9a87ae;line-height:1.8}
 @media(max-width:800px){.lesson{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.screen{min-height:unset}.visual{min-height:300px}.hand{width:145px;height:160px}}
 @media(max-width:500px){#app{padding:9px}.side{grid-template-columns:1fr}.toolbar .btn{font-size:13px;padding:9px 11px}.girl{transform:scale(.85);margin:0 -8px}.hand{width:125px}.math-symbol{font-size:27px}}
