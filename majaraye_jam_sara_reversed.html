@@ -66,11 +66,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .palm{fill:#ffd0ad;stroke:#c98c76;stroke-width:3}
 .finger-shape{fill:#ffd0ad;stroke:#c98c76;stroke-width:3}
 .hand-number{font-size:20px;font-weight:900;color:#9a73c4;background:#f1eaff;padding:5px 16px;border-radius:15px}
-.group-area{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;padding:14px}
+.group-area{display:flex;flex-direction:row;direction:ltr;unicode-bidi:isolate;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;padding:14px}
 .object-group{background:#fff;border:2px solid #f1e6fa;border-radius:18px;padding:12px;min-width:125px;min-height:115px;display:flex;gap:7px;justify-content:center;align-content:center;align-items:center;flex-wrap:wrap}
 .group-caption{width:100%;font-weight:900;color:#9675bc;text-align:center}
 .math-area{margin-top:14px;padding:14px;background:#fff9fd;border:2px solid #f2dff0;border-radius:20px;text-align:center}
-.math-line{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;direction:ltr}
+.math-line{display:flex;flex-direction:row;direction:ltr;unicode-bidi:isolate;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;white-space:nowrap}.math-line>*{direction:ltr;unicode-bidi:isolate;flex:0 0 auto}
 .reveal-box{min-width:64px;height:58px;border:3px dashed #bda4e2;border-radius:15px;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#8059b5;cursor:pointer}
 .math-symbol{font-size:36px;font-weight:900;color:#e58ab6}
 .answer-box{background:#fff6c9;border-color:#edcf6c;min-width:74px}
